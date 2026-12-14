@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Recall • New card</title>
+<link rel="stylesheet" href="style.css">
+<header><div id="streams" aria-hidden="true"></div><b><img src="48.png" width="36" alt=""> Recall</b><button id="profile">Profile</button><button id="appearance" aria-expanded="false">◉ Theme</button><button id="settings">⚙ Connections</button></header>
+<section hidden id="palette">
+<div class="choices"><button data-hue="266">Purple</button><button data-hue="215">Blue</button><button data-hue="172">Teal</button><button data-hue="343">Rose</button><button data-hue="143" id="matrix">Matrix</button></div>
+<label for="hue">Custom color <output id="degrees"></output></label>
+<input id="hue" type="range" min="0" max="359" value="266">
+<div class="line"><label class="noticeSwitch"><input type="checkbox" role="switch" id="notices" checked> Shortcut notices</label><button id="preview">Preview notice</button></div>
+<small>When off, cards still save. Hover over the ! on the Recall icon for errors.</small>
+</section>
+<section hidden id="config">
+<details><summary>Use your own AI API</summary>
+<div id="cloudOptions">
+<p>Use a trusted Chat Completions provider that permits client-side keys. Requests may cost money. Use a restricted, low-budget key.</p>
+<label>Full HTTPS endpoint<input type="url" id="endpoint" placeholder="https://api.example.com/v1/chat/completions"></label>
+<label>Model ID<input id="cloudModel" autocomplete="off"></label>
+<label>API key · this browser session only<input id="cloudKey" type="password" autocomplete="off"></label>
+<label><input id="shareExamples" type="checkbox"> Include one matching teaching example</label>
+<p><label><input id="consent" type="checkbox"> I agree to send selected or pasted text and rewrite drafts to this provider, including from shortcuts. Its privacy policy and fees apply.</label></p>
+<button id="connect">Allow provider for this session</button>
+</div>
+<button id="disconnect" hidden>Disconnect and forget key</button>
+<p id="cloudHelp" role="status"></p></details>
+<div id="localOptions">
+<label>Local server<select id="server"><option value="18088">Mac · llama.cpp · 18088</option><option value="1234">LM Studio · 1234</option><option value="11434">Ollama · 11434</option></select></label>
+<label>Local llama.cpp key · session only<input type="password" autocomplete="off" id="key"></label>
+<label>Model ID (blank uses first listed model)<input id="model" list="models"><datalist id="models"></datalist></label>
+<button id="refresh">Find models</button> </div><label><input type="checkbox" id="instant"> Allow shortcuts to save directly to both apps without review</label>
+<p><label><input type="checkbox" id="links"> Include page links automatically (paths may contain private data)</label></p>
+<button id="decks">Find Anki decks</button>
+<p><button id="folder">Choose Obsidian vault</button> <span id="vault"></span></p>
+<small>Local models can receive a teaching example. Never select sensitive text. Review before saving. Saving again updates the same card for this statement and level.</small>
+</section>
+<dialog id="collection" aria-labelledby="profileTitle">
+<div class="line"><h2 id="profileTitle">My cards</h2><button id="refreshProfile">Refresh</button><button id="closeProfile" aria-label="Close profile">✕</button></div>
+<div class="stats"><strong id="total">–</strong> saved cards <span id="breakdown"></span></div>
+<small id="sources" role="status"></small>
+<div id="categories" aria-label="Categories"></div>
+<details id="savedCards"><summary>Saved cards</summary>
+<input type="search" placeholder="Search questions, topics or levels" aria-label="Search cards" id="search">
+<p id="found"></p>
+<div id="cardList"></div><button hidden id="more">Show more</button>
+</details>
+</dialog>
+<main>
+<small id="cloudStatus" role="status">Local mode</small>
+<div hidden id="pending">New selection ready. <button id="use">Replace draft</button> <button id="keep">Keep draft</button></div>
+<label>Statement<textarea id="statement" rows="2" placeholder="Select text on a page or paste it here…"></textarea></label>
+<label>Source<input id="url" type="url" placeholder="https://… (optional)"></label>
+<nav><button class="active">Simple</button><button>Applied</button><button>Advanced</button></nav>
+<div class="line"><small id="hint"></small><button id="generate">Generate ↗</button></div>
+<article>
+<label>01 &nbsp; QUESTION<textarea id="front" rows="2" placeholder="What do you want to recall?"></textarea></label>
+<label>02 &nbsp; ANSWER<textarea id="back" rows="3" placeholder="Include code between backticks."></textarea></label>
+<div class="teach">
+<button id="excellent" title="Remember this Q&A as a local example">★ Excellent</button>
+<button id="simplify">Simplify</button>
+<button id="why">Explain why</button>
+<button id="undo" hidden>↶ Undo</button>
+</div>
+<details id="library">
+<summary>Teaching examples <span id="count"></span></summary>
+<small>Saved in this Chrome profile. Recall selects one example by topic or level. Removing it leaves Anki and Obsidian unchanged.</small>
+<div id="examples"></div>
+</details>
+<label>Tags · topic first<input id="tags" placeholder="JavaScript, JSON, Parsing"></label>
+</article>
+<div class="paths"><label>Parent deck &amp; folder<input id="deck" list="names" value="Computer Science"><datalist id="names"></datalist></label><label>Topic<input id="topic" placeholder="From first tag"></label></div><div id="path"></div>
+<footer><div class="line"><label><input type="checkbox" id="anki" checked> Anki</label><label><input type="checkbox" id="obs" checked> Obsidian</label><button class="primary" id="save">Save card &nbsp; ⌘↵</button></div>
+<button hidden id="cancel">Stop</button><div role="status" id="status"></div>
+</footer></main><script type="module" src="cloud-ui.js"></script><script type="module" src="profile.js"></script><script type="module" src="theme.js"></script><script type="module" src="app.js"></script></html>

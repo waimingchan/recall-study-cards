@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Recall \u2022 Local study cards",
+  "version": "1.7.0",
+  "description": "Make study cards from a selection with local or optional HTTPS AI. Save to Anki and Obsidian.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Recall"
+  },
+  "icons": {
+    "16": "16.png",
+    "32": "32.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "commands": {
+    "quick-1": {
+      "description": "Save Simple card to Anki and Obsidian",
+      "suggested_key": {
+        "mac": "MacCtrl+Shift+1"
+      }
+    },
+    "quick-2": {
+      "description": "Save Applied card to Anki and Obsidian",
+      "suggested_key": {
+        "mac": "MacCtrl+Shift+2"
+      }
+    },
+    "quick-3": {
+      "description": "Save Advanced card to Anki and Obsidian",
+      "suggested_key": {
+        "mac": "MacCtrl+Shift+3"
+      }
+    }
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src http://127.0.0.1:18088 http://127.0.0.1:1234 http://127.0.0.1:11434 http://127.0.0.1:8765 https:; base-uri 'none'; form-action 'none'"
+  }
+}
